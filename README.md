@@ -1,6 +1,6 @@
 # Lodestar Lab
 
-The public site for Lodestar Lab, MiCreate's volunteer tech lab. It covers the lab's two tracks (AI agent automation and ML research for trafficking prevention), every planned project, the research agenda and how to contribute.
+The public site for Lodestar Lab, MiCreate's volunteer technology lab, directed by MiCreate founder Davina Ugochukwu. It covers the lab's two tracks (AI agent automation and ML research for trafficking prevention), every planned project, the research agenda and how to contribute.
 
 Static HTML, CSS and JavaScript with no build step, deployed with GitHub Pages. Colors and type follow micreate.org (Rubik and Karla, coral, teal and slate).
 
@@ -12,7 +12,7 @@ Static HTML, CSS and JavaScript with no build step, deployed with GitHub Pages. 
 | `agents.html` | Simulated agent runs you can approve or send back, agent structure, guardrails, agent projects |
 | `research.html` | Research questions, planned datasets with record previews, evaluation steps, release check, publications, collaboration |
 | `projects.html` | Filterable project table with details. Link to a project with `projects.html#B1` |
-| `about.html` | Why the lab exists, principles, roadmap, impact, roles, pseudonym generator |
+| `about.html` | Principles, roadmap, impact, roles, how to join, pseudonym generator |
 
 ## Deploy
 
