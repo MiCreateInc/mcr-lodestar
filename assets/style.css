@@ -315,7 +315,7 @@ section.wash{background:var(--wash)}
 .namecard p{color:var(--muted);font-size:.98rem}
 .namecard code{display:block;background:var(--slate);border-radius:6px;padding:.75rem 1rem;font:400 .85rem/1.55 var(--mono);color:#E8F0F7;overflow-x:auto;margin:1rem 0;white-space:pre}
 .copied{font-size:.95rem;color:var(--teal-ink);min-height:1.4em;margin-top:.5rem}
-.join ul{padding-left:1.2rem}
+.join ul,.join ol{padding-left:1.2rem}
 .join li{margin-bottom:.6rem}
 @media (max-width:880px){.join{grid-template-columns:1fr}}
 
