@@ -149,6 +149,21 @@ def render(md, prefix="", video_title="Video"):
             continue
         if re.fullmatch(r"(-\s*){3,}|(\*\s*){3,}|(_\s*){3,}", s):
             flush_all(); out.append("<hr>"); continue
+        m = re.match(r"(button|note)\s*:\s*(.+)$", s, re.I)
+        if m:
+            kind, rest = m.group(1).lower(), m.group(2).strip()
+            link = re.fullmatch(r"\[([^\]]+)\]\(([^)\s]+)\)", rest)
+            if kind == "note":
+                flush_all()
+                out.append(f'<p class="post-note">{inline(rest, prefix)}</p>')
+                continue
+            if link:                                   # Button: [Text](https://...)
+                flush_all()
+                href = safe_url(link.group(2))
+                if is_relative(href):
+                    href = prefix + href
+                out.append(f'<p class="post-cta"><a class="btn btn-coral" href="{esc(href)}">{esc(link.group(1))}</a></p>')
+                continue
         m = re.match(r"(#{1,6})\s+(.*?)\s*#*$", s)
         if m:
             flush_all()
@@ -193,7 +208,7 @@ def summary(body):
             if para:
                 break
             continue
-        if re.match(r"(#|[-*+]\s|\d+[.)]\s|!\[|https?://\S+$|(-\s*){3,})", s):
+        if re.match(r"(#|[-*+]\s|\d+[.)]\s|!\[|https?://\S+$|(-\s*){3,}|(?i:button|note)\s*:|\*\*[^*]{1,40}:\*\*)", s):
             if para:
                 break
             continue
