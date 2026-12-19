@@ -8,10 +8,30 @@ Every file in this folder becomes a post on the lab's [News page](https://micrea
 2. Name the file with the date and a few words, joined by dashes, ending in `.md`:
    `2026-12-18-new-volunteers.md`
    The date in the name is the date the post shows. Newest posts come first.
-3. Write the **title on the first line**. Leave one blank line, then write the post. Leave a blank line between paragraphs.
+3. Write the **title on the first line**. On the next line, write the category (see below). Leave one blank line, then write the post. Leave a blank line between paragraphs.
 4. Click **Preview** to check it, then **Commit changes… → Commit changes**.
 
 The post is live on the site about two minutes later.
+
+## Categories
+
+Put one of these on the line right after the title. Visitors can filter the News page by category.
+
+| Line to write | Use it for |
+|---|---|
+| `Category: News` | Announcements, updates and newsletters. Posts without a category line count as News. |
+| `Category: Events` | Workshops, office hours and other events. Put the date, time and how to join in the post. |
+| `Category: Hiring` | Open roles: board seats, interns and volunteer roles. Say how to apply. |
+| `Category: Research` | Research and legal updates, such as new regulations. |
+
+Example of the top of a post:
+
+```
+We're looking for a board member for technology and digital strategy
+Category: Hiring
+
+MiCreate is rebuilding an active, working board...
+```
 
 ## Formatting
 
