@@ -322,7 +322,21 @@
   const princ = $("#princ");
   if (princ) princ.innerHTML = L.PRINCIPLES.map(([h, p]) => `<div><h3><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11)}" fill="#EB4547"/></svg>${h}</h3><p>${p}</p></div>`).join("");
   const metrics = $("#metrics");
-  if (metrics) metrics.innerHTML = L.METRICS.map(p => `<div class="metric"><div class="v" aria-label="Not yet measured">0</div><p>${p}</p></div>`).join("");
+  if (metrics) {
+    // The last metric (open-source use) is read live from GitHub; the others wait for the first quarterly report.
+    const last = L.METRICS.length - 1;
+    metrics.innerHTML = L.METRICS.map((p, i) => `<div class="metric"><div class="v pending"${i === last ? ' id="gh-use"' : ""}>${i === last ? "Checking GitHub…" : "Not yet tracked"}</div><p>${p}</p></div>`).join("");
+    const gh = $("#gh-use");
+    fetch(`https://api.github.com/orgs/${L.CONFIG.org}/repos?type=public&per_page=100`)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(repos => {
+        const own = repos.filter(r => !r.fork);
+        const stars = own.reduce((n, r) => n + r.stargazers_count, 0), forks = own.reduce((n, r) => n + r.forks_count, 0);
+        gh.className = "v live";
+        gh.innerHTML = `<span><b>${stars}</b> ${stars === 1 ? "star" : "stars"}</span> <span><b>${forks}</b> ${forks === 1 ? "fork" : "forks"}</span>`;
+      })
+      .catch(() => { gh.innerHTML = `<a href="${GH}" target="_blank" rel="noopener">See on GitHub</a>`; });
+  }
   const roles = $("#roles");
   if (roles) roles.innerHTML = L.ROLES.map(([r, d, s]) => `<div><b>${r}</b><p>${d}</p><span class="pill ${s === "Open" ? "first" : ""}">${s}</span></div>`).join("");
 

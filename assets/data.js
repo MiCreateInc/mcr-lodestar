@@ -195,7 +195,7 @@ METRICS: [
   "People served, as reported by partners and never collected by us",
   "Long-term volunteers active in the lab",
   "Model and agent quality on held-out evaluations",
-  "Open-source use: stars, forks and outside contributors"
+  "Open-source use: stars and forks on MiCreate's public GitHub repositories, updated automatically"
 ],
 
 ROLES: [

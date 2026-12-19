@@ -299,6 +299,9 @@ section.wash{background:var(--wash)}
 .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;margin-top:2.5rem}
 .metric{border-left:3px solid var(--line);padding-left:1rem}
 .metric .v{font:500 2.2rem var(--head);color:#B9C4D0}
+.metric .v.pending{font-size:1.15rem;color:var(--muted);padding:.75rem 0 .5rem}
+.metric .v.live{font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}
+.metric .v.live b{font:500 2.2rem var(--head);color:var(--ink);margin-right:.2rem}
 .metric p{font-size:.95rem;color:var(--muted);margin:0}
 @media (max-width:880px){.metrics{grid-template-columns:repeat(2,1fr)}}
 
