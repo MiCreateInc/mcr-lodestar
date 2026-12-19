@@ -8,6 +8,7 @@ generated files are never committed.
 
 A post is posts/YYYY-MM-DD-a-few-words.md:
   first line  the title
+  next line   optional "Category: News", "Events", "Hiring" or "Research"
   the rest    the post, in simple Markdown (see posts/README.md)
 
 Uses only the Python standard library. Run locally with:
@@ -27,6 +28,25 @@ OUT = ROOT / "news"
 SITE = "https://micreateinc.github.io/mcr-lodestar/"
 HOME_LIMIT = 3
 SUMMARY_LEN = 220
+
+# Categories, in the order the News page shows its filters. Words people might
+# type on the Category line map to one of these; anything else counts as News.
+CATEGORIES = {
+    "news": "News", "events": "Events", "hiring": "Hiring", "research": "Research",
+}
+CATEGORY_WORDS = {
+    "news": "news", "announcement": "news", "announcements": "news", "update": "news", "updates": "news",
+    "newsletter": "news",
+    "event": "events", "events": "events",
+    "hiring": "hiring", "job": "hiring", "jobs": "hiring", "role": "hiring", "roles": "hiring",
+    "open role": "hiring", "open roles": "hiring", "volunteer": "hiring", "volunteers": "hiring",
+    "board": "hiring",
+    "research": "research", "legal": "research", "blog": "research",
+}
+EMPTY = {
+    "news": "No news yet.", "events": "No events posted right now.",
+    "hiring": "No open roles right now.", "research": "No research posts yet.",
+}
 
 
 def esc(s):
@@ -208,7 +228,15 @@ def load_posts():
             print(f"skip {path.name}: empty")
             continue
         title = lines[first].strip().lstrip("#").strip()
-        body = "\n".join(lines[first + 1:])
+        rest = lines[first + 1:]
+        cat = "news"
+        nxt = next((i for i, l in enumerate(rest) if l.strip()), None)
+        if nxt is not None:
+            m = re.match(r"\s*(category|type|tag)\s*:\s*(.+?)\s*$", rest[nxt], re.I)
+            if m:
+                cat = CATEGORY_WORDS.get(m.group(2).lower().strip(" .*_"), "news")
+                rest = rest[:nxt] + rest[nxt + 1:]
+        body = "\n".join(rest)
         d = None
         m = re.match(r"(\d{4})-(\d{1,2})-(\d{1,2})", path.stem)
         if m:
@@ -218,7 +246,7 @@ def load_posts():
                 d = None
         d = d or git_date(path) or date.today()
         slug = re.sub(r"[^a-z0-9]+", "-", path.stem.lower()).strip("-") or "post"
-        posts.append({"title": title, "body": body, "date": d, "slug": slug,
+        posts.append({"title": title, "body": body, "date": d, "slug": slug, "cat": cat,
                       "summary": summary(body), "file": path.name})
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
@@ -253,7 +281,8 @@ def list_items(posts, prefix, heading):
     for p in posts:
         blurb = f"<p>{esc(p['summary'])}</p>" if p["summary"] else ""
         rows.append(
-            f'<li><time datetime="{p["date"].isoformat()}">{nice_date(p["date"])}</time>'
+            f'<li data-cat="{p["cat"]}"><p class="meta"><span class="cat">{CATEGORIES[p["cat"]]}</span>'
+            f'<time datetime="{p["date"].isoformat()}">{nice_date(p["date"])}</time></p>'
             f'<div><{heading}><a href="{prefix}news/{p["slug"]}.html">{esc(p["title"])}</a></{heading}>{blurb}</div></li>'
         )
     return '<ol class="newslist">\n' + "\n".join(rows) + "\n</ol>"
@@ -261,12 +290,22 @@ def list_items(posts, prefix, heading):
 
 def build_index(posts):
     top, bottom = shell("News", "Announcements and updates from Lodestar Lab, MiCreate's volunteer technology lab.", "")
-    body = list_items(posts, "", "h2") if posts else '<p class="empty">No posts yet. Check back soon.</p>'
+    chips = "".join(
+        f'<button class="chip" type="button" data-cat="{k}" aria-pressed="false">{v}</button>' for k, v in CATEGORIES.items()
+    )
+    empties = "".join(f'<p class="empty" data-empty="{k}" hidden>{v}</p>' for k, v in EMPTY.items())
+    body = (
+        f'<div class="filters newsfilter" role="group" aria-label="Show posts by category" hidden>'
+        f'<button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>{chips}</div>\n'
+        + (list_items(posts, "", "h2") if posts else "")
+        + f'<p class="empty" data-empty="all"{"" if not posts else " hidden"}>No posts yet. Check back soon.</p>'
+        + empties
+    )
     main = f"""
 <div class="intro">
   <div class="wrap">
     <h1 class="bar">News</h1>
-    <p class="lede">Announcements and updates from the lab.</p>
+    <p class="lede">Announcements, events, open roles and research from the lab and MiCreate.</p>
   </div>
 </div>
 
@@ -293,7 +332,7 @@ def build_post(p, newer, older):
   <div class="wrap">
     <a class="crumb" href="../news.html">News</a>
     <h1 class="bar">{esc(p["title"])}</h1>
-    <p class="post-date"><time datetime="{p["date"].isoformat()}">{nice_date(p["date"])}</time></p>
+    <p class="post-date"><a class="cat" href="../news.html#{p["cat"]}">{CATEGORIES[p["cat"]]}</a><time datetime="{p["date"].isoformat()}">{nice_date(p["date"])}</time></p>
   </div>
 </div>
 
@@ -317,7 +356,8 @@ def build_feed(posts):
         when = format_datetime(datetime(p["date"].year, p["date"].month, p["date"].day, 12, tzinfo=timezone.utc))
         items.append(
             f"<item><title>{esc(p['title'])}</title><link>{url}</link><guid>{url}</guid>"
-            f"<pubDate>{when}</pubDate><description>{esc(p['summary'])}</description></item>"
+            f"<pubDate>{when}</pubDate><category>{CATEGORIES[p['cat']]}</category>"
+            f"<description>{esc(p['summary'])}</description></item>"
         )
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
