@@ -44,6 +44,8 @@ MiCreate is rebuilding an active, working board...
 | `## ` at the start of a line | a subheading |
 | `> ` at the start of a line | a quote |
 | a YouTube link on a line by itself | the video, playable on the page |
+| `Note: ` at the start of a line | a highlighted note box |
+| `Button: [Go to MiCreate's website](https://www.micreate.org/)` on its own line | a button |
 
 ## Add a photo
 
