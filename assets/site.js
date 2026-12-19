@@ -343,4 +343,24 @@
     });
     set(cur);
   }
+
+  /* ---------- news: filter posts by category ---------- */
+  const nf = $(".newsfilter");
+  if (nf) {
+    const chips = $$(".chip", nf), items = $$(".newslist li"), empties = $$("[data-empty]");
+    const show = cat => {
+      if (!chips.some(c => c.dataset.cat === cat)) cat = "all";
+      chips.forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === cat));
+      let n = 0;
+      items.forEach(li => { const on = cat === "all" || li.dataset.cat === cat; li.hidden = !on; if (on) n++; });
+      empties.forEach(e => { e.hidden = !(n === 0 && e.dataset.empty === cat); });
+    };
+    chips.forEach(c => c.addEventListener("click", () => {
+      show(c.dataset.cat);
+      history.replaceState(null, "", c.dataset.cat === "all" ? location.pathname : "#" + c.dataset.cat);
+    }));
+    nf.hidden = false;
+    show(location.hash.slice(1) || "all");
+    addEventListener("hashchange", () => show(location.hash.slice(1) || "all"));
+  }
 })();
