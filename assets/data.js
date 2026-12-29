@@ -190,6 +190,13 @@ PRINCIPLES: [
   ["Small and finished","We ship small tools that work rather than start large ones we cannot maintain."]
 ],
 
+// MiCreate-wide totals from Davina, December 2026. Totals only: client records stay private.
+BASELINE: [
+  ["98", "People served by MiCreate"],
+  ["22", "States reached, plus Washington, D.C., and Canada"],
+  ["47", "Volunteers and interns, past and present"]
+],
+
 METRICS: [
   "Partner organizations testing or using a tool",
   "People served, as reported by partners and never collected by us",

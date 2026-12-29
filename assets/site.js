@@ -321,6 +321,8 @@
   }
   const princ = $("#princ");
   if (princ) princ.innerHTML = L.PRINCIPLES.map(([h, p]) => `<div><h3><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11)}" fill="#EB4547"/></svg>${h}</h3><p>${p}</p></div>`).join("");
+  const base = $("#baseline");
+  if (base && L.BASELINE) base.innerHTML = L.BASELINE.map(([v, p]) => `<div class="metric"><div class="v">${v}</div><p>${p}</p></div>`).join("");
   const metrics = $("#metrics");
   if (metrics) {
     // The last metric (open-source use) is read live from GitHub; the others wait for the first quarterly report.
