@@ -57,6 +57,13 @@ PROJECTS: [
     eval:"How often staff accept the suggested match, time saved per request, and zero personal details in shared summaries.",
     data:"Runs inside MiCreate's own Google Workspace. Partner and participant data never leave it, and access follows MiCreate IDs.",
     repo:"lodestar-request-router" },
+  { id:"C4", track:"A", x:470, y:420, short:"Impact data", name:"Program evaluation and impact data",
+    risk:"medium", riskText:"Medium", size:"Small", status:"Idea, needs a volunteer", rq:null,
+    what:"Measures what changes for participants after MiCreate's programs, such as business revenue, and how much staff time AI tools save, so the Impact numbers on this site come from real data.",
+    how:"A volunteer program evaluator or data analyst brings MiCreate's past records into one spreadsheet, designs a short optional check-in for past participants, and computes every result with formulas or code. Results are reported as totals and percentages, such as the share of participants whose revenue doubled.",
+    eval:"Every published number traces back to a source sheet, and a second person checks each calculation before it goes on the site.",
+    data:"Only totals and percentages are published. Participant records stay in MiCreate's own systems and are never sent to outside AI services without written approval.",
+    repo:null },
   { id:"B1", track:"B", x:500, y:140, short:"Find services", name:"Multilingual resource finder",
     risk:"low", riskText:"Low", size:"Small", status:"Idea", rq:"RQ1",
     what:"Helps survivors and caseworkers find nearby shelter, legal aid and hotlines in their own language.",
@@ -203,6 +210,8 @@ BASELINE: [
   ["Partner organizations", "past and present", [null, null, null, 34, 35]],
   ["Participant outcomes", "after the program", null]
 ],
+// Open role that will track the outcomes above.
+OUTCOMES_ROLE_URL: "news/2026-12-29-volunteer-program-evaluator-data-analyst.html",
 
 // Lodestar Lab metrics: [title, detail, value]. null = "Not yet tracked"; "github" = read live from GitHub.
 METRICS: [
@@ -218,6 +227,7 @@ ROLES: [
   ["Website volunteer","Keeps MiCreate's Webflow site up to date.","Open"],
   ["Agent engineer","Builds agent workflows, tool permissions and approval steps.","Open"],
   ["ML engineer","Builds retrieval and classification models with their evaluation harness.","Open"],
+  ["Program evaluator / data analyst","Measures participant outcomes, such as revenue growth, and time saved through AI, and keeps the Impact numbers on this site up to date. See project C4.","Open"],
   ["Research partner","University researchers who co-design studies for RQ1 to RQ4.","Open"],
   ["Survivor advisor","Reviews tools before release. Compensated through partner organizations where possible.","Through partners"]
 ],

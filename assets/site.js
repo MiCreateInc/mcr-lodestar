@@ -129,7 +129,7 @@
           </button>
           <div class="detail" id="d-${p.id}" role="region" aria-label="${p.name} details"><div><dl>
             <div class="wide"><dt>What it does</dt><dd>${p.what}</dd></div>
-            <div><dt>${p.track === "A" ? "How the agent works" : "Model"}</dt><dd>${p.how}</dd></div>
+            <div><dt>${p.track === "A" ? (p.id[0] === "A" ? "How the agent works" : "How it works") : "Model"}</dt><dd>${p.how}</dd></div>
             <div><dt>How we evaluate</dt><dd>${p.eval}</dd></div>
             <div><dt>Data and risk</dt><dd>${p.data}</dd></div>
             <div><dt>Research question</dt><dd>${rq ? `<a href="research.html#${rq.id}">${rq.id}</a>: ${rq.q}` : "None yet"}</dd></div>
@@ -370,7 +370,7 @@
       box.querySelector(".tip").hidden = true; box.querySelectorAll(".pt.on").forEach(p => p.classList.remove("on"));
     });
     const pend = $("#baseline-pending");
-    if (pend && waiting.length) { pend.hidden = false; pend.innerHTML = `<b>Not yet tracked:</b> ${waiting.map(([t, d]) => `${t.toLowerCase()} ${d}`).join("; ")}.`; }
+    if (pend && waiting.length) { pend.hidden = false; pend.innerHTML = `<b>Not yet tracked:</b> ${waiting.map(([t, d]) => `${t.toLowerCase()} ${d}`).join("; ")}.${L.OUTCOMES_ROLE_URL ? ` <a href="${L.OUTCOMES_ROLE_URL}">We're looking for a volunteer to help track this.</a>` : ""}`; }
     // The same numbers as a table, for anyone who prefers reading them.
     const yearly = $("#yearly");
     if (yearly && years.length) {
