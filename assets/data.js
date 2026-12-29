@@ -191,16 +191,17 @@ PRINCIPLES: [
 ],
 
 // MiCreate-wide totals from Davina, December 2026. Totals only: client records stay private.
+// To update a number, change the first value. To show a green up arrow, put the old number
+// third, for example ["120", "People served by MiCreate", "98"]. null means "Not yet tracked".
 BASELINE: [
   ["98", "People served by MiCreate"],
   ["22", "States reached, plus Washington, D.C., and Canada"],
-  ["47", "Volunteers and interns, past and present"]
+  ["47", "Volunteers and interns, past and present"],
+  ["35", "Partner organizations, past and present"],
+  [null, "Participant outcomes after the program"]
 ],
 
 METRICS: [
-  "Partner organizations testing or using a tool",
-  "People served, as reported by partners and never collected by us",
-  "Long-term volunteers active in the lab",
   "Model and agent quality on held-out evaluations",
   "Open-source use: stars and forks on MiCreate's public GitHub repositories, updated automatically"
 ],
