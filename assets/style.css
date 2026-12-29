@@ -297,7 +297,7 @@ section.wash{background:var(--wash)}
 
 /* metrics: headline numbers, each in its own MiCreate colour */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
-.stat{--tone:var(--slate);--tone-bg:#fff;position:relative;overflow:hidden;background:var(--tone-bg);border-radius:8px;padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column}
+.stat{--tone:var(--slate);--tone-bg:#fff;position:relative;background:var(--tone-bg);border-radius:8px;padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column}
 .stat.tone-coral{--tone:var(--coral-ink);--tone-bg:var(--coral-soft)}
 .stat.tone-teal{--tone:var(--teal-ink);--tone-bg:var(--teal-soft)}
 .stat.tone-blue{--tone:var(--blue);--tone-bg:#DCE7F5}
@@ -307,11 +307,34 @@ section.wash{background:var(--wash)}
 .stat .v{font:600 clamp(3.2rem,5.6vw,4.6rem)/.95 var(--head);letter-spacing:-.03em;color:var(--tone);font-variant-numeric:tabular-nums}
 .stat h4{font:500 1.08rem/1.3 var(--head);color:var(--ink);margin-top:.8rem}
 .stat p{font-size:.93rem;line-height:1.45;color:var(--muted);margin:.2rem 0 0}
-.trend{margin-top:auto;padding-top:1rem;font-size:.88rem;line-height:1.35;color:var(--muted)}
+.stat .foot{margin-top:auto;padding-top:1.1rem}
+.spark{position:relative;margin-bottom:.85rem}
+.spark svg{display:block;width:100%;height:auto;overflow:visible}
+.spark .line{fill:none;stroke:var(--tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.55}
+.spark .area{fill:var(--tone);opacity:.09}
+.spark .end{fill:var(--tone);stroke:var(--tone-bg);stroke-width:2}
+.spark .pt rect{fill:transparent}
+.spark .pt .hover{fill:var(--tone);stroke:var(--tone-bg);stroke-width:2;opacity:0}
+.spark .pt.on .hover{opacity:1}
+.spark .yrs{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:.25rem}
+.spark .tip{position:absolute;transform:translate(-50%,calc(-100% - 8px));background:var(--ink);color:#fff;font:500 .8rem/1.2 var(--head);padding:.3rem .5rem;border-radius:3px;white-space:nowrap;pointer-events:none}
+.stat .since{font-size:.85rem;color:var(--muted);margin:0 0 .85rem}
+.trend{font-size:.88rem;line-height:1.35;color:var(--muted)}
 .trend b{display:inline-flex;align-items:center;gap:.3rem;font:600 .92rem var(--head);color:var(--ok);background:#fff;border-radius:3px;padding:.15rem .5rem;margin-right:.4rem}
 .trend b svg{width:.65em;height:.65em}
 .pending-note{font-size:.95rem;color:var(--muted);margin:1rem 0 0}
 .pending-note b{font-weight:600;color:var(--slate)}
+.yearly{margin-top:1rem;max-width:760px}
+.yearly summary{cursor:pointer;font:500 .95rem var(--head);color:var(--coral-ink);width:max-content}
+.yearly-body{margin-top:.75rem}
+.yearly .table-scroll{overflow-x:auto}
+.yearly table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:.93rem;font-variant-numeric:tabular-nums}
+.yearly th,.yearly td{padding:.55rem .8rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.yearly th:first-child{text-align:left}
+.yearly thead th{font:500 .85rem var(--head);color:var(--slate);background:var(--wash)}
+.yearly tbody th{font-weight:600}
+.yearly tbody tr:last-child>*{border-bottom:0}
+.yearly-body p{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
 /* Lodestar Lab row: quieter white cards that line up with the row above */
 .stats.lab .stat{background:#fff;border:1px solid var(--line)}
 .stats.lab .stat .v{color:var(--slate);font-size:clamp(2.6rem,4.4vw,3.6rem)}
@@ -321,7 +344,7 @@ section.wash{background:var(--wash)}
 .stat .v.live b{font:600 clamp(2.6rem,4.4vw,3.6rem)/.95 var(--head);letter-spacing:-.03em;color:var(--slate);margin-right:.25rem}
 .impact-sub{font-size:1.25rem;margin:2.75rem 0 .35rem}
 .impact-sub+.note{margin-top:0}
-@media (max-width:880px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){.stats,.stats.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.stats{gap:.75rem}.stat{padding:1.1rem 1rem 1.2rem}.stat .v{font-size:2.8rem}.stat .ico{width:36px;height:36px;margin-bottom:.8rem}}
 
 /* roles */

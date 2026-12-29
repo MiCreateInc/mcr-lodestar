@@ -323,7 +323,8 @@
   if (princ) princ.innerHTML = L.PRINCIPLES.map(([h, p]) => `<div><h3><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11)}" fill="#EB4547"/></svg>${h}</h3><p>${p}</p></div>`).join("");
   const base = $("#baseline");
   if (base && L.BASELINE) {
-    const shown = L.BASELINE.filter(r => r[0] != null), waiting = L.BASELINE.filter(r => r[0] == null);
+    const years = L.BASELINE_YEARS || [];
+    const shown = L.BASELINE.filter(r => Array.isArray(r[2])), waiting = L.BASELINE.filter(r => !Array.isArray(r[2]));
     // Each number gets its own colour and icon, in this order.
     const tones = ["coral", "teal", "blue", "amber"];
     const icons = [
@@ -332,18 +333,52 @@
       '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
       '<path d="M4 20h16M6 20V5h8v15M14 10h4v10M9 8.5h2M9 12h2M9 15.5h2"/>'
     ];
-    base.innerHTML = shown.map(([v, title, detail, prev], i) => {
-      const now = Number(v), was = Number(prev);
+    const spark = (pts, title) => {
+      // pts: [{y: year, v: value}] with at least 3 points. Baseline at zero so growth is not exaggerated.
+      const W = 240, H = 56, px = 6, top = 6, max = Math.max(...pts.map(p => p.v));
+      const x = i => px + i * (W - 2 * px) / (pts.length - 1), y = v => H - 2 - (v / max) * (H - 2 - top);
+      const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+      const area = `${line} L${x(pts.length - 1).toFixed(1)} ${H} L${x(0).toFixed(1)} ${H} Z`;
+      const label = `${title} by year: ${pts.map(p => `${p.y}, ${p.v}`).join("; ")}`;
+      const hits = pts.map((p, i) => `<g class="pt" data-tip="${p.y}: ${p.v}"><circle class="hover" cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4"/><rect x="${(x(i) - (W - 2 * px) / (pts.length - 1) / 2).toFixed(1)}" y="0" width="${((W - 2 * px) / (pts.length - 1)).toFixed(1)}" height="${H}"/></g>`).join("");
+      const last = pts.length - 1;
+      return `<div class="spark"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><path class="area" d="${area}"/><path class="line" d="${line}"/><circle class="end" cx="${x(last).toFixed(1)}" cy="${y(pts[last].v).toFixed(1)}" r="4"/>${hits}</svg><div class="yrs"><span>${pts[0].y}</span><span>${pts[last].y}</span></div><span class="tip" hidden></span></div>`;
+    };
+    base.innerHTML = shown.map(([title, detail, series], i) => {
+      const pts = series.map((v, k) => ({ y: years[k], v })).filter(p => p.v != null);
+      const cur = pts[pts.length - 1], prev = pts[pts.length - 2];
       let trend = "";
-      if (prev != null && now > was) {
-        const change = was > 0 ? `${Math.round((now - was) / was * 100)}%` : `${now - was}`;
-        trend = `<div class="trend"><b><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1 9.5 9h-9z" fill="currentColor"/></svg>${change}</b>from ${prev}${L.BASELINE_PREV_WHEN ? ` in ${L.BASELINE_PREV_WHEN}` : ""}</div>`;
+      if (prev && cur.v > prev.v) {
+        const change = prev.v > 0 ? `${Math.round((cur.v - prev.v) / prev.v * 100)}%` : `${cur.v - prev.v}`;
+        trend = `<div class="trend"><b><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1 9.5 9h-9z" fill="currentColor"/></svg>${change}</b>from ${prev.v} in ${prev.y}</div>`;
       }
+      const chart = pts.length >= 3 ? spark(pts, title) : `<p class="since">Tracked since ${pts[0].y}</p>`;
       const tone = tones[i % tones.length], icon = icons[i % icons.length];
-      return `<div class="stat tone-${tone}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span><div class="v" data-n="${now}">${v}</div><h4>${title}</h4><p>${detail}</p>${trend}</div>`;
+      return `<div class="stat tone-${tone}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span><div class="v" data-n="${cur.v}">${cur.v}</div><h4>${title}</h4><p>${detail}</p><div class="foot">${chart}${trend}</div></div>`;
     }).join("");
+    // Hover a year on a trend line to see its total.
+    base.addEventListener("pointerover", e => {
+      const pt = e.target.closest(".pt"); if (!pt) return;
+      const box = pt.closest(".spark"), tip = box.querySelector(".tip"), dot = pt.querySelector(".hover");
+      const r = dot.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tip.textContent = pt.dataset.tip; tip.hidden = false;
+      tip.style.left = `${r.left + r.width / 2 - b.left}px`; tip.style.top = `${r.top - b.top}px`;
+      box.querySelectorAll(".pt.on").forEach(p => p.classList.remove("on")); pt.classList.add("on");
+    });
+    base.addEventListener("pointerout", e => {
+      const box = e.target.closest(".spark"); if (!box || box.contains(e.relatedTarget)) return;
+      box.querySelector(".tip").hidden = true; box.querySelectorAll(".pt.on").forEach(p => p.classList.remove("on"));
+    });
     const pend = $("#baseline-pending");
-    if (pend && waiting.length) { pend.hidden = false; pend.innerHTML = `<b>Not yet tracked:</b> ${waiting.map(([, t, d]) => `${t.toLowerCase()} ${d}`).join("; ")}.`; }
+    if (pend && waiting.length) { pend.hidden = false; pend.innerHTML = `<b>Not yet tracked:</b> ${waiting.map(([t, d]) => `${t.toLowerCase()} ${d}`).join("; ")}.`; }
+    // The same numbers as a table, for anyone who prefers reading them.
+    const yearly = $("#yearly");
+    if (yearly && years.length) {
+      const head = `<tr><th scope="col">Year</th>${shown.map(([t]) => `<th scope="col">${t}</th>`).join("")}</tr>`;
+      const rows = years.map((yr, k) => `<tr><th scope="row">${yr}</th>${shown.map(r => `<td>${r[2][k] ?? "Not available"}</td>`).join("")}</tr>`).reverse().join("");
+      yearly.querySelector(".yearly-body").innerHTML = `<div class="table-scroll"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div><p>Totals at the end of each year. States reached is in addition to Washington, D.C., and Canada.</p>`;
+      yearly.hidden = false;
+    }
     // Count up once when the numbers scroll into view.
     const nums = [...base.querySelectorAll("[data-n]")];
     if (nums.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -364,11 +399,13 @@
   }
   const metrics = $("#metrics");
   if (metrics) {
-    // The last metric (open-source use) is read live from GitHub; the others wait for the first quarterly report.
-    const last = L.METRICS.length - 1;
-    metrics.innerHTML = L.METRICS.map(([title, detail], i) => `<div class="stat${i === last ? "" : " pending"}"><div class="v"${i === last ? ' id="gh-use"' : ""}>${i === last ? "Checking GitHub…" : "Not yet tracked"}</div><h4>${title}</h4><p>${detail}</p></div>`).join("");
+    metrics.innerHTML = L.METRICS.map(([title, detail, value]) => {
+      if (value === "github") return `<div class="stat"><div class="v" id="gh-use">Checking GitHub…</div><h4>${title}</h4><p>${detail}</p></div>`;
+      if (value == null) return `<div class="stat pending"><div class="v">Not yet tracked</div><h4>${title}</h4><p>${detail}</p></div>`;
+      return `<div class="stat"><div class="v">${value}</div><h4>${title}</h4><p>${detail}</p></div>`;
+    }).join("");
     const gh = $("#gh-use");
-    fetch(`https://api.github.com/orgs/${L.CONFIG.org}/repos?type=public&per_page=100`)
+    if (gh) fetch(`https://api.github.com/orgs/${L.CONFIG.org}/repos?type=public&per_page=100`)
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(repos => {
         const own = repos.filter(r => !r.fork);

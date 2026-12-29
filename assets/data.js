@@ -190,24 +190,25 @@ PRINCIPLES: [
   ["Small and finished","We ship small tools that work rather than start large ones we cannot maintain."]
 ],
 
-// MiCreate-wide totals from Davina, December 2026. Totals only: client records stay private.
-// Each line: [number, title, detail, old number]. To update, put the new number first and the
-// old number last, for example ["150", "People served", "by MiCreate", "135"]. The site then shows
-// a green up arrow with the percent change. BASELINE_PREV_WHEN says when the old numbers are from, such as "2025".
-// A line with null as the number is listed under "Not yet tracked".
-BASELINE_PREV_WHEN: "",
+// MiCreate-wide running totals from Davina, December 2026. Totals only: client records stay private.
+// Each list has one number per year in BASELINE_YEARS (the total at the end of that year).
+// Each new year: add the year to BASELINE_YEARS and add that year's number to the end of each list.
+// The site shows the last number, a trend line, and a green up arrow with the change from the year before.
+// null = not available for that year. A line with null instead of a list goes under "Not yet tracked".
+BASELINE_YEARS: [2022, 2023, 2024, 2025, 2026],
 BASELINE: [
-  ["135", "People served", "by MiCreate"],
-  ["26", "States reached", "plus Washington, D.C., and Canada"],
-  ["47", "Volunteers and interns", "past and present"],
-  ["35", "Partner organizations", "past and present"],
-  [null, "Participant outcomes", "after the program"]
+  ["People served", "by MiCreate", [22, 49, 88, 124, 134]],
+  ["States reached", "plus Washington, D.C., and Canada", [4, 11, 22, 25, 26]],
+  ["Volunteers and interns", "past and present", [23, 32, 39, 45, 47]],
+  ["Partner organizations", "past and present", [null, null, null, 34, 35]],
+  ["Participant outcomes", "after the program", null]
 ],
 
-// Lodestar Lab metrics. The last one is read live from GitHub.
+// Lodestar Lab metrics: [title, detail, value]. null = "Not yet tracked"; "github" = read live from GitHub.
 METRICS: [
-  ["Model and agent quality", "on held-out evaluations"],
-  ["Open-source use", "stars and forks on MiCreate's public GitHub repositories, updated automatically"]
+  ["Time saved by an AI agent", "on one staff task, from 10 to 12 hours down to 45 minutes", "92%"],
+  ["Model and agent quality", "on held-out evaluations", null],
+  ["Open-source use", "stars and forks on MiCreate's public GitHub repositories, updated automatically", "github"]
 ],
 
 ROLES: [
