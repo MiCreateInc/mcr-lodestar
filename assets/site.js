@@ -322,17 +322,51 @@
   const princ = $("#princ");
   if (princ) princ.innerHTML = L.PRINCIPLES.map(([h, p]) => `<div><h3><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11)}" fill="#EB4547"/></svg>${h}</h3><p>${p}</p></div>`).join("");
   const base = $("#baseline");
-  if (base && L.BASELINE) base.innerHTML = L.BASELINE.map(([v, p, prev]) => {
-    if (v == null) return `<div class="metric"><div class="v pending">Not yet tracked</div><p>${p}</p></div>`;
-    const gain = prev != null ? Number(v) - Number(prev) : 0;
-    const up = gain > 0 ? ` <span class="up" aria-label="up ${gain} since the last update">▲ ${gain}</span>` : "";
-    return `<div class="metric"><div class="v">${v}${up}</div><p>${p}</p></div>`;
-  }).join("");
+  if (base && L.BASELINE) {
+    const shown = L.BASELINE.filter(r => r[0] != null), waiting = L.BASELINE.filter(r => r[0] == null);
+    // Each number gets its own colour and icon, in this order.
+    const tones = ["coral", "teal", "blue", "amber"];
+    const icons = [
+      '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16 13.9c2.6.2 4.4 1.9 5 4.6"/>',
+      '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+      '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/>',
+      '<path d="M4 20h16M6 20V5h8v15M14 10h4v10M9 8.5h2M9 12h2M9 15.5h2"/>'
+    ];
+    base.innerHTML = shown.map(([v, title, detail, prev], i) => {
+      const now = Number(v), was = Number(prev);
+      let trend = "";
+      if (prev != null && now > was) {
+        const change = was > 0 ? `${Math.round((now - was) / was * 100)}%` : `${now - was}`;
+        trend = `<div class="trend"><b><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1 9.5 9h-9z" fill="currentColor"/></svg>${change}</b>from ${prev}${L.BASELINE_PREV_WHEN ? ` in ${L.BASELINE_PREV_WHEN}` : ""}</div>`;
+      }
+      const tone = tones[i % tones.length], icon = icons[i % icons.length];
+      return `<div class="stat tone-${tone}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span><div class="v" data-n="${now}">${v}</div><h4>${title}</h4><p>${detail}</p>${trend}</div>`;
+    }).join("");
+    const pend = $("#baseline-pending");
+    if (pend && waiting.length) { pend.hidden = false; pend.innerHTML = `<b>Not yet tracked:</b> ${waiting.map(([, t, d]) => `${t.toLowerCase()} ${d}`).join("; ")}.`; }
+    // Count up once when the numbers scroll into view.
+    const nums = [...base.querySelectorAll("[data-n]")];
+    if (nums.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nums.forEach(n => n.textContent = "0");
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const step = t => {
+          const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
+          nums.forEach(n => n.textContent = Math.round(n.dataset.n * ease));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: .35 });
+      io.observe(base);
+    }
+  }
   const metrics = $("#metrics");
   if (metrics) {
     // The last metric (open-source use) is read live from GitHub; the others wait for the first quarterly report.
     const last = L.METRICS.length - 1;
-    metrics.innerHTML = L.METRICS.map((p, i) => `<div class="metric"><div class="v pending"${i === last ? ' id="gh-use"' : ""}>${i === last ? "Checking GitHub…" : "Not yet tracked"}</div><p>${p}</p></div>`).join("");
+    metrics.innerHTML = L.METRICS.map(([title, detail], i) => `<div class="stat${i === last ? "" : " pending"}"><div class="v"${i === last ? ' id="gh-use"' : ""}>${i === last ? "Checking GitHub…" : "Not yet tracked"}</div><h4>${title}</h4><p>${detail}</p></div>`).join("");
     const gh = $("#gh-use");
     fetch(`https://api.github.com/orgs/${L.CONFIG.org}/repos?type=public&per_page=100`)
       .then(r => r.ok ? r.json() : Promise.reject(r.status))

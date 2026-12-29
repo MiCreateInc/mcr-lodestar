@@ -191,19 +191,23 @@ PRINCIPLES: [
 ],
 
 // MiCreate-wide totals from Davina, December 2026. Totals only: client records stay private.
-// To update a number, change the first value. To show a green up arrow, put the old number
-// third, for example ["120", "People served by MiCreate", "98"]. null means "Not yet tracked".
+// Each line: [number, title, detail, old number]. To update, put the new number first and the
+// old number last, for example ["150", "People served", "by MiCreate", "135"]. The site then shows
+// a green up arrow with the percent change. BASELINE_PREV_WHEN says when the old numbers are from, such as "2025".
+// A line with null as the number is listed under "Not yet tracked".
+BASELINE_PREV_WHEN: "",
 BASELINE: [
-  ["98", "People served by MiCreate"],
-  ["22", "States reached, plus Washington, D.C., and Canada"],
-  ["47", "Volunteers and interns, past and present"],
-  ["35", "Partner organizations, past and present"],
-  [null, "Participant outcomes after the program"]
+  ["135", "People served", "by MiCreate"],
+  ["26", "States reached", "plus Washington, D.C., and Canada"],
+  ["47", "Volunteers and interns", "past and present"],
+  ["35", "Partner organizations", "past and present"],
+  [null, "Participant outcomes", "after the program"]
 ],
 
+// Lodestar Lab metrics. The last one is read live from GitHub.
 METRICS: [
-  "Model and agent quality on held-out evaluations",
-  "Open-source use: stars and forks on MiCreate's public GitHub repositories, updated automatically"
+  ["Model and agent quality", "on held-out evaluations"],
+  ["Open-source use", "stars and forks on MiCreate's public GitHub repositories, updated automatically"]
 ],
 
 ROLES: [
