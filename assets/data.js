@@ -197,17 +197,17 @@ PRINCIPLES: [
   ["Small and finished","We ship small tools that work rather than start large ones we cannot maintain."]
 ],
 
-// MiCreate-wide running totals from Davina, December 2026. Totals only: client records stay private.
+// MiCreate-wide running totals from Davina, updated December 30, 2026. Totals only: client records stay private.
 // Each list has one number per year in BASELINE_YEARS (the total at the end of that year).
 // Each new year: add the year to BASELINE_YEARS and add that year's number to the end of each list.
 // The site shows the last number, a trend line, and a green up arrow with the change from the year before.
 // null = not available for that year. A line with null instead of a list goes under "Not yet tracked".
 BASELINE_YEARS: [2022, 2023, 2024, 2025, 2026],
 BASELINE: [
-  ["People served", "by MiCreate", [22, 49, 88, 124, 134]],
-  ["States reached", "plus Washington, D.C., and Canada", [4, 11, 22, 25, 26]],
+  ["People served", "by MiCreate", [21, 48, 87, 123, 133]],
+  ["States reached", "plus Washington, D.C.", [4, 11, 22, 25, 26]],
   ["Volunteers and interns", "past and present", [23, 32, 39, 45, 47]],
-  ["Partner organizations", "past and present", [null, null, null, 34, 35]],
+  ["Partner organizations", "past and present", [15, 30, 33, 34, 35]],
   ["Participant outcomes", "after the program", null]
 ],
 // Open role that will track the outcomes above.

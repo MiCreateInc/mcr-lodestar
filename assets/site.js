@@ -376,7 +376,7 @@
     if (yearly && years.length) {
       const head = `<tr><th scope="col">Year</th>${shown.map(([t]) => `<th scope="col">${t}</th>`).join("")}</tr>`;
       const rows = years.map((yr, k) => `<tr><th scope="row">${yr}</th>${shown.map(r => `<td>${r[2][k] ?? "Not available"}</td>`).join("")}</tr>`).reverse().join("");
-      yearly.querySelector(".yearly-body").innerHTML = `<div class="table-scroll"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div><p>Totals at the end of each year. States reached is in addition to Washington, D.C., and Canada.</p>`;
+      yearly.querySelector(".yearly-body").innerHTML = `<div class="table-scroll"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div><p>Totals at the end of each year. States reached is in addition to Washington, D.C.</p>`;
       yearly.hidden = false;
     }
     // Count up once when the numbers scroll into view.
