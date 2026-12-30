@@ -1,0 +1,24 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This space is public, so anyone can read what you post. Please don't share personal stories, real names, or anything that could identify you or someone else.
+
+        Before posting, please read our [community rules](https://github.com/MiCreateInc/mcr-lodestar/blob/main/CODE_OF_CONDUCT.md).
+
+        If you need help now in the US, the National Human Trafficking Hotline is free and confidential: call 1-888-373-7888 or text 233733.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: "What would you like to build or change, and who would it help?"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Community rules
+      options:
+        - label: I have read and agree to the community rules.
+          required: true
